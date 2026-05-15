@@ -1425,4 +1425,28 @@ MACRO toggleevent
 	dw \1 ; event_flag
 ENDM
 
+	const checkseason_command
+MACRO checkseason
+	db checkseason_command
+	db \1 ; season bitmask (1 << SEASON_SPRING | 1 << SEASON_SUMMER | etc.)
+ENDM
+
+	const checkdate_command
+MACRO checkdate
+	db checkdate_command
+	db \1 ; season
+	db \2 ; date (1-28)
+ENDM
+
+	const checkholiday_command
+MACRO checkholiday
+	db checkholiday_command
+	db \1 ; holiday ID
+ENDM
+
+	const checkmapseasonchanged_command
+MACRO checkmapseasonchanged
+	db checkmapseasonchanged_command
+ENDM
+
 DEF NUM_EVENT_COMMANDS EQU const_value

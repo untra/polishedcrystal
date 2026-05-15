@@ -20,3 +20,7 @@ DEF NUM_OW_WEATHERS EQU const_value - 1
 	const OVERCAST_INTENSITY_OVERCAST
 	const OVERCAST_INTENSITY_RAIN
 	const OVERCAST_INTENSITY_THUNDERSTORM
+
+; Seasonal weather sentinels
+DEF OW_WEATHER_FORCE_CLEAR EQU $fe ; suppress all weather, resolve to OW_WEATHER_NONE
+DEF SEASONAL_WEATHER_NONE  EQU $ff ; no seasonal override for this season

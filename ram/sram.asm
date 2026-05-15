@@ -24,7 +24,11 @@ sGameDataEnd::
 
 sOptions3:: db
 
-	ds 392 ; unused
+; Per-map last-visited season (2 bits per map, 4 maps per byte)
+DEF MAP_SEASONS_SIZE EQU (NUM_FLAT_MAPS + 3) / 4
+sMapSeasons:: ds MAP_SEASONS_SIZE
+
+	ds 392 - MAP_SEASONS_SIZE ; unused
 
 sSRAMAccessCount:: db
 

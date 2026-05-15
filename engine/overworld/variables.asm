@@ -34,6 +34,8 @@ VarActionTable:
 	dw Var_CountTrainerStars ; execute
 	dw Var_Landmark ; execute
 	dw wPlayerGender ; in de
+	dw Var_Season ; execute
+	dw Var_Date ; execute
 	assert_table_length NUM_VARS
 
 _GetVarAction::
@@ -72,6 +74,14 @@ Var_PlayerFacing:
 
 Var_DayOfWeek:
 	call GetWeekday
+	jr _Var_loadstringbuffer2
+
+Var_Season:
+	farcall GetSeason
+	jr _Var_loadstringbuffer2
+
+Var_Date:
+	farcall GetDayOfSeason
 	jr _Var_loadstringbuffer2
 
 Var_UnownCaught:

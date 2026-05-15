@@ -563,6 +563,19 @@ MORN_String: db "Morning@"
 DAY_String:  db "Day@"
 EVE_String:  db "Evening@"
 
+SeasonStrings:
+	table_width 1
+	dr SPRING_String
+	dr SUMMER_String
+	dr FALL_String
+	dr WINTER_String
+	assert_table_length NUM_SEASONS
+
+SPRING_String: db "Spring@"
+SUMMER_String: db "Summer@"
+FALL_String:   db "Fall@"
+WINTER_String: db "Winter@"
+
 PlaceCaughtTimeOfDayString::
 	and CAUGHT_TIME_MASK
 	ld de, EVE_String

@@ -453,17 +453,33 @@ Pokegear_UpdateClock:
 	hlcoord 3, 4
 	lb bc, 7, 14
 	call ClearBox
-	ldh a, [hHours]
-	ld b, a
-	ldh a, [hMinutes]
-	ld c, a
-	ld a, [wOptions2]
-	bit CLOCK_FORMAT, a
-	decoord 6, 9
-	jr z, .h12
-	decoord 8, 9
-.h12
-	call PrintHoursMins
+
+; Season name + date at y=4
+	farcall GetSeasonAndDate
+	; b = season, a = date
+	ld [wStringBuffer2], a ; save date
+	ld hl, SeasonStrings
+	ld c, b
+	ld b, 0
+	add hl, bc
+	ld c, [hl]
+	add hl, bc
+	ld d, h
+	ld e, l
+	hlcoord 5, 4
+	rst PlaceString
+	; print date number at fixed position
+	hlcoord 12, 4
+	ld de, wStringBuffer2
+	lb bc, PRINTNUM_LEFTALIGN | 1, 2
+	call PrintNum
+
+; Weekday at y=6
+	ld hl, .DayText
+	bccoord 6, 6
+	call PlaceWholeStringInBoxAtOnce
+
+; Time-of-day string at y=8
 	ld hl, TimeOfDayStrings
 	ld a, [wTimeOfDay]
 	ld b, 0
@@ -473,11 +489,21 @@ Pokegear_UpdateClock:
 	add hl, bc
 	ld d, h
 	ld e, l
-	hlcoord 6, 7
+	hlcoord 6, 8
 	rst PlaceString
-	ld hl, .DayText
-	bccoord 6, 5
-	jmp PlaceWholeStringInBoxAtOnce
+
+; Clock at y=10
+	ldh a, [hHours]
+	ld b, a
+	ldh a, [hMinutes]
+	ld c, a
+	ld a, [wOptions2]
+	bit CLOCK_FORMAT, a
+	decoord 6, 10
+	jr z, .h12
+	decoord 8, 10
+.h12
+	jmp PrintHoursMins
 
 .DayText:
 	text_far _GearTodayText

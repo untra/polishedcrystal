@@ -413,6 +413,10 @@ _ChooseWildEncounter:
 	ld [wWildMonForm], a
 	ld a, b
 	ld [wTempWildMonSpecies], a
+	; check for seasonal encounter override
+	farcall ApplySeasonalWildOverlay
+	; carry set = override applied (species/form/level already set)
+	; carry clear = no override, use original selection
 	call IsAPokemon
 	jr c, .nowildbattle
 

@@ -5,7 +5,7 @@ hScriptVar:: dw
 hROMBank:: db
 hROMBankBackup:: db
 
-	ds 1 ; unused
+hMapSeasonChanged:: db ; TRUE if season changed since last visit to this map
 
 hHours:: db
 hMinutes:: db

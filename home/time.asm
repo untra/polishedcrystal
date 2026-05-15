@@ -65,7 +65,7 @@ GetClock::
 
 FixDays::
 ; fix day count
-; mod by 140
+; mod by 112 (4 seasons x 28 days)
 
 ; check if day count > 255 (bit 8 set)
 	ld hl, wRTCDayHi
@@ -74,17 +74,17 @@ FixDays::
 ; reset dh (bit 8)
 	res 0, [hl]
 
-; mod 140
+; mod 112
 ; mod twice since bit 8 (DH) was set
 	inc hl
 	ld a, [hl] ; wRTCDayLo
 .modh
-	sub 140
+	sub 112
 	jr nc, .modh
 .modl
-	sub 140
+	sub 112
 	jr nc, .modl
-	add 140
+	add 112
 
 ; update dl
 	ld [hl], a ; wRTCDayLo
@@ -95,16 +95,16 @@ FixDays::
 
 .daylo
 	inc hl
-; quit if fewer than 140 days have passed
+; quit if fewer than 112 days have passed
 	ld a, [hl] ; wRTCDayLo
-	cp 140
+	cp 112
 	jr c, .quit
 
-; mod 140
+; mod 112
 .mod
-	sub 140
+	sub 112
 	jr nc, .mod
-	add 140
+	add 112
 
 ; update dl
 	ld [hl], a ; wRTCDayLo

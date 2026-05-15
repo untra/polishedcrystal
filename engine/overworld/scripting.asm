@@ -279,6 +279,10 @@ RunScriptCommand:
 	dw Script_nooryes                    ; dc
 	dw Script_digmod                     ; dd
 	dw Script_toggleevent                ; de
+	dw Script_checkseason                ; df
+	dw Script_checkdate                  ; e0
+	dw Script_checkholiday               ; e1
+	dw Script_checkmapseasonchanged      ; e2
 	assert_table_length NUM_EVENT_COMMANDS
 
 GetScriptWordDE::
@@ -2154,6 +2158,62 @@ Script_toggleevent:
 	call EventFlagAction
 	ld a, TRUE
 .done
+	ldh [hScriptVar], a
+	ret
+
+Script_checkseason:
+	xor a
+	ldh [hScriptVar], a
+	farcall GetSeason
+	; convert season index (0-3) to bitmask (1 << season)
+	ld c, a
+	ld a, 1
+	inc c
+.shift
+	dec c
+	jr z, .shifted
+	add a
+	jr .shift
+.shifted
+	ld c, a
+	call GetScriptByte
+	and c
+	ret z
+	ld a, TRUE
+	ldh [hScriptVar], a
+	ret
+
+Script_checkdate:
+	xor a
+	ldh [hScriptVar], a
+	farcall GetSeasonAndDate
+	; b = season, a = date
+	ld d, b
+	ld e, a
+	call GetScriptByte ; season param
+	cp d
+	ret nz
+	call GetScriptByte ; date param
+	cp e
+	ret nz
+	ld a, TRUE
+	ldh [hScriptVar], a
+	ret
+
+Script_checkholiday:
+	xor a
+	ldh [hScriptVar], a
+	farcall CheckHoliday
+	ld d, a
+	call GetScriptByte ; holiday ID param
+	cp d
+	ret nz
+	ld a, TRUE
+	ldh [hScriptVar], a
+	ret
+
+Script_checkmapseasonchanged:
+	ldh a, [hMapSeasonChanged]
 	ldh [hScriptVar], a
 	ret
 

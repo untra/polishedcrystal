@@ -1,4 +1,15 @@
 SetCurrentWeather::
+	; Seasonal weather override (highest priority)
+	farcall CheckSeasonalWeather
+	jr nc, .no_seasonal_override
+	; a = OW_WEATHER_* or OW_WEATHER_FORCE_CLEAR
+	cp OW_WEATHER_FORCE_CLEAR
+	jr nz, .set_weather
+	assert OW_WEATHER_NONE == 0
+	xor a ; force clear → no weather
+	jr .set_weather
+
+.no_seasonal_override
 	farcall GetOvercastIndex
 	and a
 	jr z, .not_raining

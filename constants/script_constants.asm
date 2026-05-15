@@ -73,7 +73,9 @@ DEF STRING_BUFFER_LENGTH EQU 19
 	const VAR_TRAINER_STARS    ; 19
 	const VAR_LANDMARK         ; 1a
 	const VAR_PLAYERGENDER     ; 1b
-DEF NUM_VARS EQU const_value       ; 1c
+	const VAR_SEASON           ; 1c
+	const VAR_DATE             ; 1d
+DEF NUM_VARS EQU const_value       ; 1e
 
 ; PlayerEventScriptPointers indexes (see engine/overworld/events.asm)
 	const_def -1

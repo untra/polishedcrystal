@@ -708,3 +708,4 @@ ENDM
 	map_const ECRUTEAK_SHRINE_INSIDE,                      6,  6 ;  2
 
 DEF NUM_MAP_GROUPS EQU const_value ; 37
+DEF NUM_FLAT_MAPS EQU 607

@@ -4,6 +4,9 @@ HandleNewMap:
 	ld a, MAPCALLBACK_NEWMAP
 	call RunMapCallback
 HandleContinueMap:
+	farcall CheckMapSeasonChanged
+	ldh [hMapSeasonChanged], a
+	farcall SetMapSeason
 	xor a
 	ld [wStoneTableAddress], a
 	ld [wStoneTableAddress+1], a
